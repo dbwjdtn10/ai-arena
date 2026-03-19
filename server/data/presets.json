@@ -1,0 +1,221 @@
+{
+  "presets": {
+    "berserker": {
+      "name": "버서커",
+      "description": "무조건 돌진, 스킬 쿨 돌면 바로 사용",
+      "strategy_text": "무조건 적에게 달려들어서 모든 스킬을 쿨타임 되는 대로 사용. 도망치지 않고 끝까지 싸운다.",
+      "behavior_tree": {
+        "strategy_name": "berserker_rush",
+        "description": "풀 어그로 근접 러시 전략",
+        "phases": [
+          {
+            "name": "stun_combo",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": "<=", "value": 50},
+              {"variable": "skill_cooldown_ready", "operator": "==", "value": true, "params": {"skill_name": "stun_strike"}}
+            ],
+            "actions": [
+              {"name": "stun_strike", "priority": 3},
+              {"name": "slash", "priority": 2}
+            ]
+          },
+          {
+            "name": "melee_assault",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": "<=", "value": 50}
+            ],
+            "actions": [
+              {"name": "slash", "priority": 2},
+              {"name": "stun_strike", "priority": 1}
+            ]
+          },
+          {
+            "name": "close_gap",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": ">", "value": 50}
+            ],
+            "actions": [
+              {"name": "move_to_enemy", "priority": 3}
+            ]
+          }
+        ],
+        "fallback_actions": [{"name": "move_to_enemy"}]
+      }
+    },
+    "mage": {
+      "name": "마법사",
+      "description": "원거리 견제, 마나 관리 우선",
+      "strategy_text": "원거리에서 파이어볼로 견제하면서 거리 유지. 마나 관리를 우선시하고, 적이 접근하면 회피 후 거리를 벌린다.",
+      "behavior_tree": {
+        "strategy_name": "ranged_kite",
+        "description": "원거리 카이팅 마법사 전략",
+        "phases": [
+          {
+            "name": "dodge_close",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": "<", "value": 100},
+              {"variable": "skill_cooldown_ready", "operator": "==", "value": true, "params": {"skill_name": "dodge"}}
+            ],
+            "actions": [
+              {"name": "dodge", "priority": 3, "params": {"direction": "away_from_enemy"}},
+              {"name": "flee", "priority": 2}
+            ]
+          },
+          {
+            "name": "kite_and_cast",
+            "conditions": [
+              {"variable": "my_mp", "operator": ">=", "value": 20}
+            ],
+            "actions": [
+              {"name": "maintain_distance", "priority": 3, "params": {"min": 250, "max": 350}},
+              {"name": "cast_fireball", "priority": 2}
+            ]
+          },
+          {
+            "name": "conserve_mana",
+            "conditions": [
+              {"variable": "my_mp", "operator": "<", "value": 20}
+            ],
+            "actions": [
+              {"name": "maintain_distance", "priority": 3, "params": {"min": 300, "max": 400}},
+              {"name": "wait", "priority": 1}
+            ]
+          }
+        ],
+        "fallback_actions": [{"name": "maintain_distance", "params": {"min": 250, "max": 350}}]
+      }
+    },
+    "strategist": {
+      "name": "전략가",
+      "description": "상대 패턴 분석 후 카운터",
+      "strategy_text": "초반에는 관망하면서 상대 패턴을 파악. 상대 HP가 50% 이하가 되면 공격적으로 전환. 상대 스턴 시 집중 공격.",
+      "behavior_tree": {
+        "strategy_name": "adaptive_counter",
+        "description": "적응형 카운터 전략",
+        "phases": [
+          {
+            "name": "punish_stun",
+            "conditions": [
+              {"variable": "enemy_is_stunned", "operator": "==", "value": true}
+            ],
+            "actions": [
+              {"name": "move_to_enemy", "priority": 3},
+              {"name": "slash", "priority": 2},
+              {"name": "stun_strike", "priority": 1}
+            ]
+          },
+          {
+            "name": "aggressive_finish",
+            "conditions": [
+              {"variable": "enemy_hp", "operator": "<=", "value": 50}
+            ],
+            "actions": [
+              {"name": "move_to_enemy", "priority": 3},
+              {"name": "cast_fireball", "priority": 2},
+              {"name": "slash", "priority": 1}
+            ]
+          },
+          {
+            "name": "observe",
+            "conditions": [
+              {"variable": "battle_time_elapsed", "operator": "<", "value": 15}
+            ],
+            "actions": [
+              {"name": "circle_enemy", "priority": 3},
+              {"name": "maintain_distance", "priority": 2, "params": {"min": 200, "max": 300}},
+              {"name": "cast_fireball", "priority": 1}
+            ]
+          }
+        ],
+        "fallback_actions": [{"name": "maintain_distance", "params": {"min": 200, "max": 300}}]
+      }
+    },
+    "tank": {
+      "name": "탱커",
+      "description": "방어 위주, 반격 타이밍에만 공격",
+      "strategy_text": "방어 위주로 플레이. 상대가 스턴 상태이거나 스킬 시전 중일 때만 반격. 체력 관리가 최우선.",
+      "behavior_tree": {
+        "strategy_name": "defensive_counter",
+        "description": "방어 카운터 전략",
+        "phases": [
+          {
+            "name": "counter_stunned",
+            "conditions": [
+              {"variable": "enemy_is_stunned", "operator": "==", "value": true}
+            ],
+            "actions": [
+              {"name": "move_to_enemy", "priority": 3},
+              {"name": "slash", "priority": 2},
+              {"name": "stun_strike", "priority": 1}
+            ]
+          },
+          {
+            "name": "heal_critical",
+            "conditions": [
+              {"variable": "my_hp", "operator": "<=", "value": 30}
+            ],
+            "actions": [
+              {"name": "retreat_and_heal", "priority": 3},
+              {"name": "block", "priority": 2}
+            ]
+          },
+          {
+            "name": "defensive_stance",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": "<=", "value": 150}
+            ],
+            "actions": [
+              {"name": "block", "priority": 3, "params": {"duration": 2.0}},
+              {"name": "slash", "priority": 1}
+            ]
+          }
+        ],
+        "fallback_actions": [{"name": "block", "params": {"duration": 2.0}}]
+      }
+    },
+    "gambler": {
+      "name": "도박사",
+      "description": "랜덤 요소 높음, 예측 불가",
+      "strategy_text": "예측 불가능하게 움직인다. 갑자기 돌진했다가 도망치고, 마나 상관없이 스킬을 마구 사용. 상대 HP가 낮으면 올인.",
+      "behavior_tree": {
+        "strategy_name": "chaotic_gambler",
+        "description": "혼돈의 도박사 전략",
+        "phases": [
+          {
+            "name": "all_in_finish",
+            "conditions": [
+              {"variable": "enemy_hp", "operator": "<=", "value": 25}
+            ],
+            "actions": [
+              {"name": "move_to_enemy", "priority": 3},
+              {"name": "stun_strike", "priority": 2},
+              {"name": "slash", "priority": 1}
+            ]
+          },
+          {
+            "name": "random_ranged",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": ">", "value": 200}
+            ],
+            "actions": [
+              {"name": "cast_fireball", "priority": 2},
+              {"name": "move_to_enemy", "priority": 1}
+            ]
+          },
+          {
+            "name": "random_melee",
+            "conditions": [
+              {"variable": "distance_to_enemy", "operator": "<=", "value": 200}
+            ],
+            "actions": [
+              {"name": "slash", "priority": 3},
+              {"name": "dodge", "priority": 2},
+              {"name": "circle_enemy", "priority": 1}
+            ]
+          }
+        ],
+        "fallback_actions": [{"name": "circle_enemy"}]
+      }
+    }
+  }
+}

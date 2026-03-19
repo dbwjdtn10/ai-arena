@@ -1,0 +1,46 @@
+{
+  "conditions": {
+    "distance_to_enemy": {
+      "type": "float",
+      "description": "상대와의 거리 (픽셀 단위)",
+      "range": [0, 1000]
+    },
+    "my_hp": {
+      "type": "percent",
+      "description": "내 HP 비율 (0~100)",
+      "range": [0, 100]
+    },
+    "my_mp": {
+      "type": "percent",
+      "description": "내 MP 비율 (0~100)",
+      "range": [0, 100]
+    },
+    "enemy_hp": {
+      "type": "percent",
+      "description": "상대 HP 비율 (0~100)",
+      "range": [0, 100]
+    },
+    "enemy_mp": {
+      "type": "percent",
+      "description": "상대 MP 비율 (0~100)",
+      "range": [0, 100]
+    },
+    "enemy_is_stunned": {
+      "type": "bool",
+      "description": "상대가 스턴 상태인지"
+    },
+    "enemy_is_casting": {
+      "type": "bool",
+      "description": "상대가 스킬 시전 중인지"
+    },
+    "skill_cooldown_ready": {
+      "type": "bool",
+      "description": "특정 스킬 쿨다운이 끝났는지",
+      "params": ["skill_name"]
+    },
+    "battle_time_elapsed": {
+      "type": "float",
+      "description": "전투 경과 시간 (초)"
+    }
+  }
+}

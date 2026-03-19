@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://matchupchart001"]
+
+[ext_resource type="Script" path="res://scripts/ui/matchup_chart.gd" id="1"]
+
+[node name="MatchupChart" type="CanvasLayer"]
+script = ExtResource("1")

@@ -1,0 +1,81 @@
+{
+  "actions": {
+    "move_to_enemy": {
+      "description": "상대에게 접근",
+      "type": "movement",
+      "params": {}
+    },
+    "maintain_distance": {
+      "description": "특정 거리 유지",
+      "type": "movement",
+      "params": {
+        "min": {"type": "float", "default": 250},
+        "max": {"type": "float", "default": 350}
+      }
+    },
+    "flee": {
+      "description": "상대에게서 도망",
+      "type": "movement",
+      "params": {}
+    },
+    "cast_fireball": {
+      "description": "파이어볼 시전 (원거리 마법, MP 15 소모, 데미지 25, 사거리 300)",
+      "type": "skill",
+      "skill_name": "fireball",
+      "params": {}
+    },
+    "slash": {
+      "description": "근접 베기 공격 (MP 5 소모, 데미지 20, 사거리 50)",
+      "type": "skill",
+      "skill_name": "slash",
+      "params": {}
+    },
+    "stun_strike": {
+      "description": "스턴 공격 (MP 20 소모, 데미지 10, 1.5초 스턴, 사거리 50)",
+      "type": "skill",
+      "skill_name": "stun_strike",
+      "params": {}
+    },
+    "dodge": {
+      "description": "회피 (MP 10 소모, 0.5초 무적)",
+      "type": "skill",
+      "skill_name": "dodge",
+      "params": {
+        "direction": {"type": "string", "default": "away_from_enemy"}
+      }
+    },
+    "wait": {
+      "description": "대기",
+      "type": "passive",
+      "params": {
+        "duration": {"type": "float", "default": 1.0}
+      }
+    },
+    "circle_enemy": {
+      "description": "상대 주위 선회",
+      "type": "movement",
+      "params": {
+        "direction": {"type": "string", "default": "clockwise"}
+      }
+    },
+    "use_potion": {
+      "description": "포션 사용 (HP 또는 MP 회복)",
+      "type": "item",
+      "params": {
+        "type": {"type": "string", "default": "hp"}
+      }
+    },
+    "block": {
+      "description": "방어 자세 (받는 데미지 50% 감소)",
+      "type": "passive",
+      "params": {
+        "duration": {"type": "float", "default": 2.0}
+      }
+    },
+    "retreat_and_heal": {
+      "description": "후퇴하면서 자연 회복 대기",
+      "type": "movement",
+      "params": {}
+    }
+  }
+}
